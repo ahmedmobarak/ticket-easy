@@ -51,6 +51,7 @@ export const ar = {
         checkout: 'تأكيد الحجز',
         concert: 'حفلات',
         venue: 'محل',
+        discover: 'إكتشف',
         sport: 'رياضة',
         other: 'أخرى'
     }

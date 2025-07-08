@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useContext } from "react";
-import { FlatList, SafeAreaView, Text, View, Image, StyleSheet, StatusBar, TextInput, TouchableOpacity } from "react-native";
+import { FlatList, SafeAreaView, Text, View, Image, StyleSheet, StatusBar, TextInput, TouchableOpacity, ScrollView } from "react-native";
 import { IEvent } from '../../models/event'
 import { LoadingComponent } from "./loading";
 import { Event } from "./Event";
@@ -17,7 +17,7 @@ export function EventsScreen() {
     const [list, setList] = useState([] as IEvent[]);
     const [tempList, setTempList] = useState([] as IEvent[]);
     const [isLoading, setIsLoading] = useState(true);
-    const [cat, setCat] = useState('concert' as 'concert' | 'match' | 'venue' | 'other');
+    const [cat, setCat] = useState('discover' as 'discover' | 'concert' | 'match' | 'venue' | 'other');
     const [categoriesList, setCategoriesList] = useState([]);
 
     const themeContext = useContext(ThemeContext);
@@ -80,30 +80,23 @@ export function EventsScreen() {
     else return (
         <SafeAreaView style={[styles.safeArea, {backgroundColor: themes[themeContext.theme].primary, direction: langContext.isRTL ? 'rtl' : 'ltr'}]}>
             <SearchBar artist={'Adele'} />
-            <View style={{
+            <ScrollView showsHorizontalScrollIndicator={false} horizontal={true} contentContainerStyle={{
                 display: 'flex',
                 flexDirection: 'row',
-                justifyContent: 'space-around',
-                width: '100%',
+                height: 30,
+                gap: 10,
+                justifyContent: 'flex-start',
+                width: '120%',
+                overflow: 'scroll',
                 marginBottom: 10
             }}>
                 {categoriesList.map(catType => (
-                    <TouchableOpacity key={catType.id} onPress={() => setCat(catType.id)} style={[styles.category, {backgroundColor: cat == catType.id ? themes.dark.mixed : themes.dark.orange}]}>
+                    <TouchableOpacity key={catType.name} onPress={() => setCat(catType.name)} style={[styles.category, {backgroundColor: cat == catType.name ? themes.dark.mixed : themes.dark.orange}]}>
                     <Ionicons color={"white"} name={catType.icon} size={18} />
-                    <Text style={{color: "white"}}>{lang[langContext.lang].titles[catType.id]}</Text>
+                    <Text style={{color: "white"}}>{lang[langContext.lang].titles[catType.name]}</Text>
                     </TouchableOpacity>
                 ))}
-                
-                {/* <TouchableOpacity onPress={() => setCat('venue')} style={[styles.category, {backgroundColor: cat == 'venue' ? themes.dark.mixed : themes.dark.orange}]}>
-                    <Ionicons color={"white"} name="location-outline" size={18} />
-                    <Text style={{color: "white"}}>{lang[langContext.lang].titles.venues}</Text></TouchableOpacity>
-                <TouchableOpacity onPress={() => setCat('match')} style={[styles.category, {backgroundColor: cat == 'match' ? themes.dark.mixed : themes.dark.orange}]}>
-                    <Ionicons color={"white"} name="football-outline" size={18} />
-                    <Text style={{color: "white"}}>{lang[langContext.lang].titles.matches}</Text></TouchableOpacity>
-                <TouchableOpacity onPress={() => setCat('other')} style={[styles.category, {backgroundColor: cat == 'other' ? themes.dark.mixed : themes.dark.orange}]}>
-                    <Ionicons color={"white"} name="ellipsis-vertical-outline" size={18} />
-                    <Text style={{color: "white"}}>{lang[langContext.lang].titles.other}</Text></TouchableOpacity> */}
-            </View>
+            </ScrollView>
             <FlatList
                 data={tempList}
                 renderItem={Root}

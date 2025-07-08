@@ -51,6 +51,7 @@ export const en = {
         checkout: 'Confirm booking',
         concert: 'Concerts',
         venue: 'Venues',
+        discover: 'Discover',
         sport: 'Sports',
         other: 'Other'
     }

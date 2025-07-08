@@ -8,7 +8,7 @@ import { themes } from "../../themes/themes";
 import { LangContext } from "../../context/langContext";
 import { ThemeContext } from "../../context/themeContext";
 import { useNavigation } from "@react-navigation/native";
-import ExpoStatusBar from "expo-status-bar/build/ExpoStatusBar";
+import {StatusBar as ExpoStatusBar} from "expo-status-bar";
 import { EventsApi } from "../../fetch/events";
 
 export default function MapScreen() {
